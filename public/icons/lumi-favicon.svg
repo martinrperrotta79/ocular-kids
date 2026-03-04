@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Rayos del sol -->
+  <line x1="50" y1="50" x2="50" y2="10" stroke="#FFD93D" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <line x1="50" y1="50" x2="85" y2="15" stroke="#FFD93D" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="50" y1="50" x2="90" y2="50" stroke="#FFD93D" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <line x1="50" y1="50" x2="85" y2="85" stroke="#FFD93D" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="50" y1="50" x2="50" y2="90" stroke="#FFD93D" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <line x1="50" y1="50" x2="15" y2="85" stroke="#FFD93D" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="50" y1="50" x2="10" y2="50" stroke="#FFD93D" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+  <line x1="50" y1="50" x2="15" y2="15" stroke="#FFD93D" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <!-- Cuerpo -->
+  <circle cx="50" cy="50" r="30" fill="#FFD93D"/>
+  <!-- Ojos -->
+  <circle cx="40" cy="45" r="7" fill="#2D3748"/>
+  <circle cx="60" cy="45" r="7" fill="#2D3748"/>
+  <circle cx="42" cy="43" r="2.5" fill="white"/>
+  <circle cx="62" cy="43" r="2.5" fill="white"/>
+  <!-- Sonrisa -->
+  <path d="M 35 58 Q 50 68 65 58" fill="none" stroke="#2D3748" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mejillas -->
+  <circle cx="35" cy="58" r="6" fill="#FF8FAB" opacity="0.4"/>
+  <circle cx="65" cy="58" r="6" fill="#FF8FAB" opacity="0.4"/>
+</svg>

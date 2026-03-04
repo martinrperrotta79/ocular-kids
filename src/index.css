@@ -1,0 +1,365 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+/* ============================================================
+   OCULAR KIDS — Design System
+   Paleta pediátrica amigable. NUNCA blanco clínico frío.
+   ============================================================ */
+
+@theme {
+  /* Colores principales */
+  --color-lumi: #FFD93D;
+  --color-lumi-dark: #F0C419;
+  --color-lumi-light: #FFF3B0;
+  --color-verde: #6BCB77;
+  --color-verde-dark: #4CAF57;
+  --color-verde-light: #D4EDDA;
+  --color-azul: #4D96FF;
+  --color-azul-dark: #2979E8;
+  --color-azul-light: #DCEEFF;
+  --color-coral: #FF6B6B;
+  --color-coral-dark: #E85555;
+  --color-coral-light: #FFE0E0;
+  --color-fondo: #FAFAFA;
+  --color-fondo-oscuro: #1A1A2E;
+  --color-superficie: #FFFFFF;
+  --color-texto: #2D3748;
+  --color-texto-suave: #718096;
+  --color-borde: #E8ECF0;
+  --color-urgente: #E53E3E;
+
+  /* Tipografía */
+  --font-nunito: "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+
+  /* Radios */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* Sombras suaves para un look juguetón */
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lumi: 0 8px 32px rgba(255, 217, 61, 0.35);
+  --shadow-verde: 0 4px 16px rgba(107, 203, 119, 0.3);
+  --shadow-azul: 0 4px 16px rgba(77, 150, 255, 0.3);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-nunito);
+  -webkit-text-size-adjust: 100%;
+  /* Soporte para notch Samsung */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-nunito);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  /* Evitar bounce scroll en iOS/Android WebView */
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Prevenir que el teclado tape el contenido */
+@supports (padding-bottom: env(keyboard-inset-height)) {
+  .keyboard-aware {
+    padding-bottom: env(keyboard-inset-height, 0);
+  }
+}
+
+/* ============================================================
+   MODO OSCURO (tests visuales)
+   ============================================================ */
+
+.modo-noche {
+  background-color: var(--color-fondo-oscuro);
+  color: #FFFFFF;
+}
+
+.modo-noche * {
+  color: inherit;
+}
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-nunito);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   SCROLL — suavizado para Android
+   ============================================================ */
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   COMPONENTES BASE
+   ============================================================ */
+
+/* Tarjeta base */
+.card {
+  background: var(--color-superficie);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+}
+
+/* Botón primario (Lumi amarillo) */
+.btn-primary {
+  background: var(--color-lumi);
+  color: var(--color-texto);
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-lumi);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+/* Botón secundario (verde) */
+.btn-verde {
+  background: var(--color-verde);
+  color: white;
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-verde);
+  transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-verde:active {
+  transform: scale(0.96);
+}
+
+/* Botón ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-texto-suave);
+  font-family: var(--font-nunito);
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--color-borde);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-ghost:active {
+  background: var(--color-borde);
+}
+
+/* Botón urgente (coral) */
+.btn-urgente {
+  background: var(--color-coral);
+  color: white;
+  font-family: var(--font-nunito);
+  font-weight: 700;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Badge de estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-normal { background: var(--color-verde-light); color: var(--color-verde-dark); }
+.badge-sospechoso { background: var(--color-lumi-light); color: #92700A; }
+.badge-patologico { background: var(--color-coral-light); color: var(--color-coral-dark); }
+.badge-urgente { background: #FEE2E2; color: var(--color-urgente); }
+
+/* Input médico */
+.input-medico {
+  font-family: var(--font-nunito);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  width: 100%;
+  transition: border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.input-medico:focus {
+  outline: none;
+  border-color: var(--color-azul);
+}
+
+/* ============================================================
+   NAVIGATION BAR — Bottom nav para móvil
+   ============================================================ */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: calc(4rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  transition: color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.bottom-nav-item.active {
+  color: var(--color-azul);
+}
+
+/* ============================================================
+   ALERTA URGENTE (leucocoria / reflejo rojo)
+   ============================================================ */
+
+.alerta-urgente {
+  background: linear-gradient(135deg, #FF6B6B, #E53E3E);
+  color: white;
+  border-radius: var(--radius-2xl);
+  padding: 1.5rem;
+  text-align: center;
+  animation: pulsar 1.5s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ============================================================
+   MODO PACIENTE — pantalla completa inmersiva
+   ============================================================ */
+
+.modo-paciente {
+  position: fixed;
+  inset: 0;
+  background: var(--color-fondo-oscuro);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modo-paciente-controles {
+  position: fixed;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  right: calc(1.5rem + env(safe-area-inset-right));
+  z-index: 10000;
+}
+
+/* ============================================================
+   ANIMACIONES GLOBALES
+   ============================================================ */
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes brillar {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 217, 61, 0.6)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 217, 61, 0.9)); }
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animar-entrada {
+  animation: entrada 0.4s ease-out;
+}
+
+/* ============================================================
+   CONFETTI — para la experiencia final
+   ============================================================ */
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+/* ============================================================
+   RESPONSIVE — scroll padding para teclado virtual Samsung
+   ============================================================ */
+
+.scroll-padding-teclado {
+  scroll-padding-bottom: 16rem;
+}
